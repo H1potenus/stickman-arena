@@ -1,0 +1,37 @@
+{
+  "name": "stickman-arena",
+  "productName": "Stickman Arena",
+  "version": "1.0.0",
+  "description": "Stickman brawl & physics sandbox: ragdolls, fighting AI, weapons, giant bosses and an 'attack the mouse' mode",
+  "author": "H1potenus",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "capture": "electron . --capture=docs/screenshots",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.h1potenus.stickmanarena",
+    "productName": "Stickman Arena",
+    "copyright": "Copyright © 2026 H1potenus",
+    "files": ["electron/**", "index.html", "build/icon.png", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [{ "target": "portable", "arch": ["x64"] }, { "target": "nsis", "arch": ["x64"] }]
+    },
+    "portable": { "artifactName": "StickmanArena-${version}-Portable.exe" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Stickman Arena",
+      "artifactName": "StickmanArena-${version}-Setup.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
